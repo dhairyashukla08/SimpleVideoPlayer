@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #2c3e50;
+}
+
+.player {
+    max-width: 900px;
+    width: 90vw; /* Using 90vw for responsiveness, as 50vw was an intermediate change */
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.player__video {
+    width: 100%;
+    display: block;
+}
+
+.player__controls {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+    padding: 10px 10px 5px 10px;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.controls-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-top: 5px;
+}
+
+.progress {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress__filled {
+    width: 0%;
+    height: 100%;
+    background: #e74c3c;
+    transition: width 0.1s;
+}
+
+.player__button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.1s;
+    outline: none;
+}
+
+.player__button:hover {
+    color: #e74c3c;
+}
+
+.player__slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 3px;
+    cursor: pointer;
+    flex-grow: 0;
+}
+
+.player__slider[name="volume"] {
+    width: 80px;
+}
+
+.player__slider[name="playbackSpeed"] {
+    display: none;
+}
+
+.player__slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    background: #e74c3c;
+    border-radius: 50%;
+}
+
+.player__slider::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    background: #e74c3c;
+    border-radius: 50%;
+    border: none;
+}
+
+.playback-speed-options {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin-left: auto;
+}
+
+.speed-button {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid transparent;
+    color: white;
+    padding: 3px 8px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.speed-button:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.speed-button.active {
+    background: #e74c3c;
+    border-color: #e74c3c;
+    font-weight: bold;
+}
